@@ -136,6 +136,30 @@ th{background:var(--pri2);color:var(--pri)}
 .ra-n{padding:5px 8px;border-radius:5px;cursor:pointer}.ra-n:hover{background:var(--pri2)}.ra-n.on{background:var(--pri);color:#fff}
 .ra-c{margin-right:18px;border-right:1px dashed var(--bd);padding-right:6px}.ra-m{color:var(--mut);cursor:default}.ra-m:hover{background:none}
 #ra_prot th{background:#6f625a;color:#fff;white-space:nowrap}#ra_prot td input{max-width:110px}
+#doc{padding:0;border:1px solid #777;border-radius:3px;font-size:.92rem;line-height:1.7}
+#doc .pg{padding:20px 26px 14px;position:relative}
+#doc .pg+.pg{border-top:2px dashed #999}
+#doc .lh{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:8px}
+#doc .lt b{display:block;font-size:1.3rem;color:#0f4c81}#doc .lt span{display:block;font-size:.78rem;color:#555;direction:ltr;text-align:right}
+#doc .lg{width:58px;height:58px;border-radius:14px;background:#0f4c81;color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:700;flex:none}
+#doc .dt{text-align:center;font-weight:700;font-size:1.15rem;text-decoration:underline;margin:8px 0 12px;color:#111}
+#doc .bn{text-align:center;font-size:.85rem;color:#a00;margin-bottom:6px}
+#doc .kv{display:grid;grid-template-columns:max-content 12px 1fr;gap:2px 8px;margin-bottom:8px}
+#doc .kv b{font-weight:700;color:#111}
+#doc .bh{font-weight:700;margin:10px 0 4px;color:#111}
+#doc .bx{border:1px solid #444;padding:8px 14px}
+#doc .g2{display:grid;grid-template-columns:1fr 1fr;gap:2px 28px}
+#doc .g2 div,#doc .bx .r{display:flex;gap:6px}#doc .g2 b,#doc .bx .r b{font-weight:700;min-width:6.5em}
+#doc .bx .r{padding:1px 0}#doc .bx .r span{flex:1}#doc .bx .tot{font-size:1.05rem}
+#doc .wd{border-top:1px solid #444;margin-top:6px;padding-top:4px;font-size:.85rem}
+#doc table.cv{width:100%;border-collapse:collapse;margin-top:10px}
+#doc table.cv th,#doc table.cv td{border:1px solid #444;padding:4px 10px;background:#fff;color:#111;width:auto}
+#doc table.cv th{text-align:center;font-weight:700}
+#doc .sg2{display:flex;justify-content:space-between;gap:16px;margin-top:12px;align-items:flex-start}
+#doc .sg2 .st{min-width:12em;text-align:center;border:1px dashed #888;border-radius:6px;padding:8px 14px 40px;font-size:.85rem;color:#333}
+#doc .pf{margin-top:12px;border-top:1px solid #999;padding-top:5px;text-align:center;font-size:.78rem;color:#444;display:flex;justify-content:space-between;gap:8px}
+#doc .pn{text-align:center;margin-bottom:8px}
+@media print{#doc{border:0;font-size:.85rem}#doc .pg{padding:7mm 11mm 5mm}#doc .pg+.pg{break-before:page;border-top:0}#doc .pg+.pg ol{font-size:.72rem;line-height:1.45}#doc .pg+.pg h4{margin:8px 0 4px}#doc .pg+.pg p{font-size:.72rem!important}}
 </style>
 </head>
 <body>
@@ -810,20 +834,50 @@ function hdUpd(){
  $("h_prod").value=cur=="car"?"تأمين سيارات — "+($("f_use").value||"")+($("f_use").value=="إجباري"?"":" — "+$("f_cover").value):"تأمينات عامة — "+($("f_kind").value||"");
 }
 $("hd").addEventListener("input",hdUpd);$("hd").addEventListener("change",hdUpd);
+const dmy=x=>/^\d{4}-\d\d-\d\d$/.test(String(x))?String(x).split("-").reverse().join("/"):String(x??"");
+function tafqeet(v){
+ const O=["","واحد","اثنان","ثلاثة","أربعة","خمسة","ستة","سبعة","ثمانية","تسعة","عشرة","أحد عشر","اثنا عشر","ثلاثة عشر","أربعة عشر","خمسة عشر","ستة عشر","سبعة عشر","ثمانية عشر","تسعة عشر"],
+ T=["","","عشرون","ثلاثون","أربعون","خمسون","ستون","سبعون","ثمانون","تسعون"],H=["","مائة","مائتان","ثلاثمائة","أربعمائة","خمسمائة","ستمائة","سبعمائة","ثمانمائة","تسعمائة"],
+ SC=[["",""],["ألف","ألفان","آلاف"],["مليون","مليونان","ملايين"],["مليار","ملياران","مليارات"]];
+ const b=x=>{const h=Math.floor(x/100),r=x%100,a=[];if(h)a.push(H[h]);if(r){if(r<20)a.push(O[r]);else{const o=r%10;a.push(o?O[o]+" و"+T[Math.floor(r/10)]:T[Math.floor(r/10)])}}return a.join(" و")};
+ const w=n=>{if(n==0)return"صفر";const g=[];let i=0;while(n>0){g.push(n%1000);n=Math.floor(n/1000)}
+  const out=[];for(let k=g.length-1;k>=0;k--){const x=g[k];if(!x)continue;
+   if(k==0)out.push(b(x));else if(x==1)out.push(SC[k][0]);else if(x==2)out.push(SC[k][1]);else out.push(b(x)+" "+(x<=10?SC[k][2]:SC[k][0]))}
+  return out.join(" و")};
+ v=Math.round((+v||0)*100)/100;const i=Math.floor(v),q=Math.round((v-i)*100);
+ return"فقط "+w(i)+" جنيهًا مصريًا"+(q?" و"+w(q)+" قرشًا":"")+" لا غير";
+}
+const fw=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+function docHead(){return`<div class="lh"><div class="lt"><b>الحمد للتأمين العام</b><span>Al-Hamd General Insurance</span></div><div class="lg">ح</div></div>`}
 function renderDoc(r){
- const f=r.f,k=r.cur,title=k=="car"?"وثيقة تأمين سيارة":"وثيقة تأمين عام — "+f.kind;
+ const f=r.f,k=r.cur,cvw=f.cover&&f.cover!="—"?(f.cover=="شامل"?"تكميلي":f.cover):"",title=k=="car"?"وثيقة تأمين سيارات "+[cvw,f.use].filter(Boolean).join(" "):"وثيقة تأمين عام — "+f.kind;
  const rows=F[k].filter(([id])=>!["name","nid","phone","addr","sum","start","months"].includes(id)&&!(OPT.includes(id)&&!f[id])).map(([id,l])=>`<tr><th>${l}</th><td colspan="3">${esc(f[id])||"—"}</td></tr>`).join("");
  const terms=k=="car"?["تسري الوثيقة على السيارة الموضحة بياناتها خلال مدة التأمين المحددة.","يلتزم المؤمَّن له بإبلاغ الشركة بأي حادث خلال 48 ساعة.","نوع التأمين «"+esc(f.use)+"»"+(f.cover!="—"?" بمستوى تغطية «"+esc(f.cover)+"»":"")+" وفق الشروط العامة والاستثناءات المرفقة.","لا تسري الوثيقة إذا استُخدمت السيارة في غير الغرض المبيَّن بها.","يحق للشركة إلغاء الوثيقة عند ثبوت تقديم بيانات غير صحيحة."]:["تغطي الوثيقة الأخطار المؤمَّن ضدها فقط خلال مدة التأمين.","يلتزم المؤمَّن له باتخاذ الاحتياطات المعقولة لمنع وقوع الخسارة.","يجب إخطار الشركة فور وقوع أي حادث أو خسارة.","يُحدد التعويض على أساس القيمة الفعلية بما لا يتجاوز مبلغ التأمين.","يحق للشركة إلغاء الوثيقة عند ثبوت تقديم بيانات غير صحيحة."];
  const c=r.c;$("doc").hidden=false;$("docbtns").hidden=false;curDoc=r;$("doc_edit").hidden=$("doc_del").hidden=!isAdmin();$("doc_del").textContent="🗑 حذف الوثيقة";$("doc_del").dataset.s="";prnSt();
- $("doc").innerHTML=`<div style="text-align:center;font-weight:700;font-size:1.1rem;color:#0f4c81;margin-bottom:6px">الحمد للتأمين العام</div><h3>${title}</h3><div class="sub">رقم الوثيقة: ${r.no} &nbsp;|&nbsp; تاريخ الإصدار: ${r.date} &nbsp;|&nbsp; المُصدِر: ${esc(r.by)}${r.edited?" &nbsp;|&nbsp; آخر تعديل: "+r.edited+" ("+esc(r.editedBy)+")":""}${r.closed?" &nbsp;|&nbsp; ⛔ ملغاة بتاريخ "+r.closed.date:""}</div>
- <table><tr><th>المؤمَّن له</th><td colspan="3">${esc(f.name)}</td></tr>
- <tr><th>العنوان</th><td colspan="3">${esc(f.addr)}</td></tr>${rows}
- <tr><th>${k=="car"?"قيمة السيارة":"مبلغ التأمين"}</th><td>${fmt(f.sum)}</td><th>مدة التأمين</th><td>${esc(f.months)} شهر</td></tr>
- <tr><th>من تاريخ</th><td>${esc(f.start)}</td><th>إلى تاريخ</th><td>${r.end}</td></tr></table>
- ${premHtml(r)}
+ const nz=x=>x!=null&&String(x).trim()!==""&&x!=="—",E=x=>esc(x),p=r.pm;
+ const kv=[["رقم الوثيقة",E(r.no)],["اسم المشترك",E(f.name)]];
+ if(nz(f.insured))kv.push(["اسم المؤمَّن عليه",E(f.insured)]);
+ if(nz(f.bene))kv.push(["اسم المستفيد",E(f.bene)]);
+ kv.push(["العنوان",E(f.addr)],["مدة التأمين","من "+dmy(f.start)+" &nbsp; إلى "+dmy(r.end)+" &nbsp; ("+E(f.months)+" شهر)"]);
+ const it=k=="car"?[["الماركة",f.brand],["الطراز",f.model],["سنة الصنع",f.year],["مبلغ التأمين",fw(f.sum)],["رقم الموتور",f.motor],["رقم اللوحة",f.plate],["رقم الشاسيه",f.chassis],["عدد الركاب",f.pax],["شكل الهيكل",f.body],["اللون",f.color],["الوقود",f.fuel],["عدد السلندرات",f.cyl],["السعة اللترية",f.cc],["جديدة / مستعملة",f.cond],["المحافظة",f.gov],["التحمل",dedText(f)]]:[["نوع التأمين",f.kind],["الشيء المؤمَّن عليه",f.item],["موقع الخطر",f.place],["مبلغ التأمين",fw(f.sum)],["التحمل",dedText(f)]];
+ const cv=p&&p.rows&&p.rows.some(x=>x.on)?p.rows.filter(x=>x.on).map(x=>[x.n,fw(x.sum)]):[["التأمين",fw(f.sum)]];
+ const pr=p?[["العملة","جنيه مصري"],["الاشتراك الصافي",fw(p.due)],...p.fees.filter(x=>x[1]>0).map(([n,x])=>[n,fw(x)]),["مصاريف الإصدار",fw(p.admin)],...(p.renFee?[["رسوم التجديد الإدارية",fw(p.renFee)]]:[])]:[["العملة","جنيه مصري"],["الاشتراك الصافي",fw(c.prem)],["رسم الدمغة",fw(c.stamp)],["رسوم الإشراف",fw(c.sup)],["مصاريف الإصدار",fw(c.fee)]];
+ const tot=p?p.total:c.tot;
+ const note=(r.closed?"⛔ وثيقة ملغاة بتاريخ "+dmy(r.closed.date):"")+(r.edited?(r.closed?" — ":"")+"آخر تعديل: "+dmy(r.edited)+" ("+E(r.editedBy)+")":"");
+ $("doc").innerHTML=`<div class="pg">${docHead()}<div class="dt">${E(title)}</div>${note?`<div class="bn">${note}</div>`:""}
+ <div class="kv">${kv.map(([l,v])=>`<b>${l}</b><i>:</i><span>${v}</span>`).join("")}</div>
+ <div class="bh">${k=="car"?"بيانات السيارة المؤمَّن عليها":"بيانات الخطر المؤمَّن عليه"}</div>
+ <div class="bx g2">${it.filter(x=>nz(x[1])).map(([l,v])=>`<div><b>${l}</b><i>:</i><span>${E(v).replace(/&amp;nbsp;/g," ")}</span></div>`).join("")}</div>
+ <table class="cv"><tr><th>التغطيات</th><th>مبلغ التأمين</th></tr>${cv.map(([n,x])=>`<tr><td>${E(n)}</td><td>${x}</td></tr>`).join("")}</table>
+ <div class="bh">حساب الاشتراك</div>
+ <div class="bx">${pr.map(([l,v])=>`<div class="r"><b>${E(l)}</b><i>:</i><span>${v}</span></div>`).join("")}<div class="r tot"><b>إجمالي الاشتراك</b><i>:</i><span><b>${fw(tot)}</b></span></div><div class="wd">${tafqeet(tot)}</div></div>
+ <div class="sg2"><div class="kv" style="margin:0">${nz(f.prod)?`<b>اسم وسيط التأمين</b><i>:</i><span>${E(f.prod)}</span>`:""}<b>المُصدِر</b><i>:</i><span>${E(r.by)}</span><b>تحريرًا في</b><i>:</i><span>${dmy(r.date)}</span><b>مرفق</b><i>:</i><span>الشروط الأساسية والخاصة</span></div><div class="st">الحمد للتأمين العام<br>توقيع وختم الشركة</div></div>
+ <div class="pf"><span>الحمد للتأمين العام</span><span>صفحة 1 من 2</span></div></div>
+ <div class="pg">${docHead()}<div class="dt">${E(title)}</div><div class="pn"><b>وثيقة رقم:</b> ${E(r.no)}</div>
  ${r.imgs&&r.imgs.length?`<h4>المرفقات</h4><div class="thumbs">${r.imgs.map(s=>`<img src="${s}" alt="مرفق">`).join("")}</div>`:""}
  ${termsHtml(r,terms)}
- <div class="sig"><div><span>توقيع المؤمَّن له</span></div><div><span>توقيع وختم الشركة</span></div></div>`;
+ <div class="sig"><div><span>توقيع المؤمَّن له</span></div><div><span>توقيع وختم الشركة</span></div></div>
+ <div class="pf"><span>الحمد للتأمين العام</span><span>صفحة 2 من 2</span></div></div>`;
  $("doc").scrollIntoView({behavior:"smooth"});
 }
 function renderList(){}
