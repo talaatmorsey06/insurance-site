@@ -42,6 +42,22 @@ main{max-width:1000px;margin:0 auto;padding:16px}
 .phd{background:var(--pri2);border:1px solid var(--bd);padding:6px 12px;border-radius:6px;margin-bottom:10px;color:var(--pri);font-size:.9rem}
 #pr_grid th,#pr_sum th,#pr_top th{background:#6b5f5a;color:#fff;font-size:.78rem}#pr_grid td{padding:3px}
 #pr_grid input[type=number]{width:92px;padding:5px}#pr_grid input[type=checkbox]{width:auto}#pr_grid input:disabled{opacity:.45}
+.pr-tree-wrap{display:grid;grid-template-columns:220px 1fr;gap:12px;margin-top:12px;align-items:start}
+@media(max-width:768px){.pr-tree-wrap{grid-template-columns:1fr}}
+.pr-tree{border:1px solid var(--bd);border-radius:8px;background:#fff;padding:8px}
+.pr-tree-root{font-weight:700;font-size:.85rem;color:var(--pri);padding:4px 6px;border-bottom:1px dashed var(--bd);margin-bottom:6px}
+.pr-tabs{display:flex;flex-direction:column;gap:4px}
+.pr-tab{display:flex;align-items:center;gap:6px;text-align:right;background:transparent;color:var(--tx);border:1px solid transparent;border-radius:6px;padding:7px 10px;font-weight:600;font-size:.86rem;cursor:pointer;position:relative}
+.pr-tab::before{content:"└─";color:var(--mut);font-family:monospace}
+.pr-tab:hover{background:var(--pri2)}
+.pr-tab.active{background:var(--pri2);color:var(--pri);border-color:var(--bd);font-weight:700}
+.pr-pane{border:1px solid var(--bd);border-radius:8px;padding:12px;background:#fafbfd}
+.pr-fee-row{display:grid;grid-template-columns:1fr 140px 90px;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #eef2f7}
+.pr-fee-row:last-child{border-bottom:0}
+.pr-fee-row label{margin:0;color:var(--tx);font-size:.84rem;font-weight:600}
+.pr-fee-row input[type="number"]{padding:5px 8px;font-size:.85rem}
+.pr-fee-row .pr-man-chk{display:flex;align-items:center;gap:4px;font-size:.78rem;color:var(--mut);margin:0;cursor:pointer}
+.pr-fee-row .pr-man-chk input{width:auto;margin:0}
 #pr_sum td{text-align:center}.sb td{background:#8fcdf5;color:#0b2540}.yl td{background:#fffbe3;color:#222}.gr td{background:#0b7a22;color:#fff;font-weight:700}
 .panel{border:1px solid #9db3cf;border-radius:6px;background:var(--card);margin-bottom:10px;overflow:hidden}
 .phd2{background:var(--pri2);color:var(--pri);padding:5px 12px;font-size:.88rem;border-bottom:1px solid var(--bd)}
@@ -160,6 +176,60 @@ th{background:var(--pri2);color:var(--pri)}
 #doc .pf{margin-top:12px;border-top:1px solid #999;padding-top:5px;text-align:center;font-size:.78rem;color:#444;display:flex;justify-content:space-between;gap:8px}
 #doc .pn{text-align:center;margin-bottom:8px}
 @media print{#doc{border:0;font-size:.85rem}#doc .pg{padding:7mm 11mm 5mm}#doc .pg+.pg{break-before:page;border-top:0}#doc .pg+.pg ol{font-size:.72rem;line-height:1.45}#doc .pg+.pg h4{margin:8px 0 4px}#doc .pg+.pg p{font-size:.72rem!important}}
+
+/* Toast Notification & Activated Fields */
+#ra_toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);z-index:9999;background:#fff;border:1px solid #86efac;border-right:5px solid #16a34a;border-radius:10px;padding:12px 18px;box-shadow:0 12px 28px rgba(0,0,0,.16);min-width:300px;max-width:92vw;display:flex;align-items:flex-start;gap:12px;color:#14532d;font-size:.9rem;animation:raSlide .25s ease}
+@keyframes raSlide{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+#ra_toast .rt-ic{width:24px;height:24px;border-radius:50%;background:#16a34a;color:#fff;display:grid;place-items:center;font-weight:700;flex:none;margin-top:2px}
+#ra_toast .rt-bd{flex:1}
+#ra_toast .rt-tt{font-weight:700;font-size:.98rem;color:#15803d;margin-bottom:2px}
+#ra_toast .rt-cl{background:none;border:0;color:#4b5563;font-size:1.1rem;cursor:pointer;padding:0 4px}
+#ra_cd.active-field{background:#fff!important;border:2px solid #2563eb!important;color:#111!important;font-weight:700}
+.ri-ret-active{background:#eff6ff!important}
+.ri-ret-active input{background:#fff;border:1.5px solid #2563eb;border-radius:6px;padding:4px 6px;font-weight:700;max-width:115px}
+
+#doc{padding:0;border:1px solid #888;border-radius:2px;font-size:.86rem;line-height:1.55;font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;background:#fff;color:#111}
+#doc .pg{padding:16px 24px 12px;position:relative;background:#fff}
+#doc .pg+.pg{border-top:2px dashed #999}
+#doc .mt-hd{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1.5px solid #c5a86f;padding-bottom:8px;margin-bottom:8px;gap:12px}
+#doc .mt-co{text-align:right;font-size:.74rem;line-height:1.45;color:#222}
+#doc .mt-co b{font-size:.96rem;color:#111;display:block;margin-bottom:1px}
+#doc .mt-logo{display:flex;align-items:center;gap:8px;direction:rtl}
+#doc .mt-logo-txt{text-align:right;line-height:1.15}
+#doc .mt-logo-txt .ar1{font-size:1.45rem;font-weight:800;color:#9c7c38;letter-spacing:-.5px;display:block}
+#doc .mt-logo-txt .ar2{font-size:.85rem;font-weight:700;color:#7a6332;display:block}
+#doc .mt-logo-txt .ar3{font-size:.72rem;color:#444;display:block}
+#doc .mt-logo-txt .en1{font-size:.58rem;color:#7a6332;direction:ltr;display:block;font-weight:600}
+#doc .mt-arch{width:46px;height:62px;border:2.5px solid #6b635b;border-bottom:0;border-radius:24px 24px 0 0;position:relative;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#f7f3ea 0%,#e5dec9 100%)}
+#doc .mt-arch::after{content:"";width:18px;height:36px;background:#6b635b;border-radius:10px 10px 0 0}
+#doc .dt{text-align:center;font-weight:800;font-size:1.12rem;text-decoration:underline;margin:6px 0 10px;color:#111}
+#doc .kv-mt{display:grid;grid-template-columns:105px 14px 1fr;gap:1px 6px;margin-bottom:8px;font-size:.84rem}
+#doc .kv-mt b{font-weight:700;color:#111}
+#doc .kv-mt i{font-style:normal;font-weight:700;text-align:center}
+#doc .bh{font-weight:700;margin:7px 0 3px;color:#111;font-size:.86rem}
+#doc .bx{border:1px solid #333;padding:6px 12px;background:#fff}
+#doc .g2-mt{display:grid;grid-template-columns:1fr 1fr;gap:2px 24px;font-size:.83rem}
+#doc .g2-mt div{display:grid;grid-template-columns:92px 12px 1fr;align-items:baseline}
+#doc .g2-mt b,#doc .bx .r-mt b{font-weight:700;color:#111}
+#doc .g2-mt i,#doc .bx .r-mt i{font-style:normal;font-weight:700;text-align:center}
+#doc table.cv{width:100%;border-collapse:collapse;margin-top:8px;font-size:.84rem}
+#doc table.cv th,#doc table.cv td{border:1px solid #333;padding:3px 10px;background:#fff;color:#111}
+#doc table.cv th{text-align:center;font-weight:700;background:#f9fafb}
+#doc table.cv td:last-child{text-align:center;width:32%}
+#doc .bx .r-mt{display:grid;grid-template-columns:165px 14px 140px 1fr;padding:1px 0;font-size:.83rem}
+#doc .bx .r-mt span.val{text-align:left;font-variant-numeric:tabular-nums}
+#doc .bx .r-mt.tot{font-weight:800;font-size:.92rem;border-top:1px dashed #aaa;margin-top:3px;padding-top:3px}
+#doc .wd{margin-top:4px;padding-top:3px;font-size:.82rem;font-weight:600;color:#222}
+#doc .sg2-mt{display:flex;justify-content:space-between;gap:16px;margin-top:10px;align-items:flex-start;font-size:.83rem}
+#doc .stamp-box{text-align:center;min-width:190px;position:relative}
+#doc .stamp-oval{display:inline-block;border:2px solid #2563eb;color:#1d4ed8;border-radius:10px;padding:6px 14px;margin-top:6px;font-size:.76rem;font-weight:700;line-height:1.35;transform:rotate(-4deg);background:rgba(239,246,255,.55)}
+#doc .pf-mt{margin-top:10px;border-top:1.5px solid #777;padding-top:4px;font-size:.72rem;color:#333;text-align:center}
+#doc .pf-mt .pg-num{font-weight:700;margin-bottom:2px}
+#doc .pf-mt .addr-line{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;direction:rtl}
+#doc .hotline{background:#6b635b;color:#fff;padding:1px 8px;border-radius:10px;font-weight:700;font-size:.7rem;direction:ltr}
+#doc .cond-list{margin:6px 0;padding-right:18px;font-size:.8rem;line-height:1.55}
+#doc .cond-list li{margin-bottom:6px}
+
 </style>
 </head>
 <body>
@@ -220,6 +290,35 @@ th{background:var(--pri2);color:var(--pri)}
  <div class="card"><h2>التغطيات</h2><div class="scroll"><table id="pr_grid"></table></div></div>
  <div class="card"><h2>مجموع الأقساط</h2><div class="scroll"><table id="pr_sum"></table></div>
   <div style="margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><label style="display:flex;gap:6px;align-items:center;color:var(--tx);margin:0"><input type="checkbox" id="pr_mc" style="width:auto"> القسط اليدوي (تحديد القسط المستحق يدويًا)</label><input type="number" id="pr_mv" min="0" style="max-width:200px" disabled></div>
+  <div class="pr-tree-wrap">
+   <div class="pr-tree">
+    <div class="pr-tree-root">📂 خيارات احتساب الوثيقة</div>
+    <div class="pr-tabs">
+     <button type="button" class="pr-tab" data-prtab="disc">📒 خصومات</button>
+     <button type="button" class="pr-tab active" data-prtab="other">📒 تفاصيل أضافية</button>
+    </div>
+   </div>
+   <div>
+    <div id="pr_tab_other" class="pr-pane">
+     <div style="font-weight:700;color:var(--pri);margin-bottom:8px;font-size:.9rem">مصاريف الإصدار والدمغات والرسوم</div>
+     <div id="pr_fees_editor"></div>
+     <div class="grid" style="margin-top:10px">
+      <div><label>ملاحظات تعديل المصاريف</label><input type="text" id="pr_issue_note" placeholder="سبب التعديل أو الإعفاء (اختياري)"></div>
+      <div><label>كود المنفذ / جهة المرور</label><input type="text" id="pr_exec_code" placeholder="اختياري"></div>
+      <div style="display:flex;align-items:flex-end;padding-bottom:4px"><label style="display:flex;align-items:center;gap:6px;margin:0;color:var(--tx)"><input type="checkbox" id="pr_stop_auto" style="width:auto"> وقف المراسلة الآلية</label></div>
+     </div>
+    </div>
+    <div id="pr_tab_disc" class="pr-pane" hidden>
+     <div style="font-weight:700;color:var(--pri);margin-bottom:8px;font-size:.9rem">الخصومات المطبقة على القسط والرسوم</div>
+     <div class="grid">
+      <div><label>خصم إضافي على القسط %</label><input type="number" id="pr_disc_pct" step="any" min="0" max="100" value="0"></div>
+      <div><label>خصم مبلغ ثابت على القسط (ج.م)</label><input type="number" id="pr_disc_amt" step="any" min="0" value="0"></div>
+      <div><label>خصم على الرسوم والمصاريف (ج.م)</label><input type="number" id="pr_disc_fees" step="any" min="0" value="0"></div>
+      <div><label>إجمالي الخصومات المطبقة (ج.م)</label><input type="text" id="pr_disc_total" readonly></div>
+     </div>
+    </div>
+   </div>
+  </div>
   <div class="err" id="pr_err"></div></div>
 </section>
 
@@ -294,7 +393,7 @@ th{background:var(--pri2);color:var(--pri)}
        <div><label>[SI]</label><input id="ra_si" type="number" min="0" step="any"></div>
        <div><label>PML</label><input id="ra_pm" type="number" min="0" step="any"></div>
        <div><label>صافي القسط</label><input id="ra_np" type="number" min="0" step="any"></div>
-       <div><label>*Ceded Net Premium*</label><input id="ra_cd" readonly></div>
+       <div><label>Ceded Net Premium <span id="ra_cd_badge" style="font-size:.72rem;color:#16a34a;font-weight:700"></span></label><input id="ra_cd" type="number" min="0" step="any" readonly placeholder="0.00"></div>
        <div><label>عدد الأخطار</label><input id="ra_rk" type="number" min="1" step="1"></div>
        <div style="display:flex;align-items:end"><label style="display:flex;gap:6px;align-items:center;color:var(--tx);margin:0"><input type="checkbox" id="ra_man" style="width:auto"> التوزيع اليدوي</label></div>
       </div>
@@ -302,10 +401,23 @@ th{background:var(--pri2);color:var(--pri)}
       <div class="err" id="ra_ferr"></div>
      </div>
      <div class="card" id="ra_pcard" hidden style="margin-top:12px">
-      <h2>حماية</h2>
-      <div class="btns" id="ra_addw" hidden style="margin:0 0 8px"><select id="ra_ag" style="max-width:520px"></select><button class="btn sm" id="ra_addok">إضافة الاتفاقية</button></div>
+      <h2>حماية — توزيع مبالغ إعادة التأمين</h2>
+      <div class="btns" id="ra_addw" hidden style="margin:0 0 8px;flex-wrap:wrap;align-items:center"><select id="ra_ag" style="max-width:520px"></select><button class="btn sm" id="ra_addok">إضافة الاتفاقية</button></div>
+      <div id="ra_manw" hidden style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:12px;margin:0 0 10px">
+       <div style="font-weight:700;margin-bottom:8px;color:#0f172a">＋ إضافة توزيع مانيوال / مباشر (بدون الحاجة لاتفاقية)</div>
+       <div class="grid">
+        <div><label>معيد التأمين / الجهة (اختياري)</label><input id="ra_m_reins" placeholder="مثال: الشركة المصرية لإعادة التأمين"></div>
+        <div><label>نسبة الإسناد %</label><input id="ra_m_pct" type="number" min="0" max="100" step="any" placeholder="0.00"></div>
+        <div><label>مبلغ تأمين الإعادة المسند</label><input id="ra_m_si" type="number" min="0" step="any" placeholder="0.00"></div>
+        <div><label>قسط الإعادة</label><input id="ra_m_prem" type="number" min="0" step="any" placeholder="0.00"></div>
+        <div><label>نسبة العمولة %</label><input id="ra_m_cpct" type="number" min="0" max="100" step="any" placeholder="0"></div>
+        <div><label>مبلغ العمولة</label><input id="ra_m_comm" type="number" min="0" step="any" placeholder="0.00"></div>
+        <div style="grid-column:1/-1"><label>البيان / سبب التوزيع المانيوال</label><input id="ra_m_note" placeholder="توزيع مانيوال مباشر بدون اتفاقية"></div>
+       </div>
+       <div class="btns" style="margin-top:8px"><button type="button" class="btn sm" id="ra_manok">حفظ وإضافة التوزيع المانيوال</button><button type="button" class="btn sm alt" id="ra_manc">إلغاء</button></div>
+      </div>
       <div class="scroll" id="ra_prot"></div>
-      <div class="btns" style="justify-content:center"><button class="btn sm" id="ra_add">إضافة</button><button class="btn sm red" id="ra_del">حذف</button><button class="btn sm alt" id="ra_prop">الخصائص</button><button class="btn sm alt" id="ra_rev">ترجيع العرض</button><button class="btn sm" id="ra_post" disabled>رفع قسط التأمين</button><button class="btn sm" id="ra_chg">تغيير</button></div>
+      <div class="btns" style="justify-content:center;flex-wrap:wrap"><button class="btn sm" id="ra_add">إضافة اتفاقية</button><button class="btn sm" style="background:#0284c7" id="ra_add_man">＋ توزيع مانيوال (بدون اتفاقية)</button><button class="btn sm red" id="ra_del">حذف</button><button class="btn sm alt" id="ra_prop">الخصائص</button><button class="btn sm alt" id="ra_rev">ترجيع العرض</button><button class="btn sm" id="ra_post" disabled>رفع قسط التأمين</button><button class="btn sm" id="ra_chg">تغيير</button></div>
       <div id="ra_pp" style="font-size:.85rem;margin-top:8px"></div>
      </div>
     </div>
@@ -848,36 +960,89 @@ function tafqeet(v){
  return"فقط "+w(i)+" جنيهًا مصريًا"+(q?" و"+w(q)+" قرشًا":"")+" لا غير";
 }
 const fw=x=>Number(x).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
-function docHead(){return`<div class="lh"><div class="lt"><b>الحمد للتأمين العام</b><span>Al-Hamd General Insurance</span></div><div class="lg">ح</div></div>`}
+function docHead(){
+ return `<div class="mt-hd">
+  <div class="mt-co">
+   <b>الحمد للتأمين العام</b>
+   منظومة إصدار وثائق التأمين والعمليات<br>
+   إدارة التأمينات العامة والسيارات
+  </div>
+  <div class="mt-logo">
+   <div class="mt-logo-txt">
+    <span class="ar1">الحمد</span>
+    <span class="ar2">للتأمين العام</span>
+    <span class="ar3">نظام التأمين العام</span>
+    <span class="en1">ALHAMD GENERAL INSURANCE<br>System &amp; Operations</span>
+   </div>
+   <div class="mt-arch" style="display:flex;align-items:center;justify-content:center;font-size:1.4rem">🛡️</div>
+  </div>
+ </div>`;
+}
+function docFoot(pg,totPg){
+ return `<div class="pf-mt">
+  <div class="pg-num">صفحة ${pg} من ${totPg}</div>
+  ${pg===totPg?'<div style="margin-bottom:2px">وثيقة صادرة عن منظومة الحمد للتأمين العام</div>':''}
+  <div class="addr-line">
+   <span>الحمد للتأمين العام</span>
+   <span>نظام التأمين العام</span>
+  </div>
+ </div>`;
+}
 function renderDoc(r){
  const f=r.f,k=r.cur,cvw=f.cover&&f.cover!="—"?(f.cover=="شامل"?"تكميلي":f.cover):"",title=k=="car"?"وثيقة تأمين سيارات "+[cvw,f.use].filter(Boolean).join(" "):"وثيقة تأمين عام — "+f.kind;
- const rows=F[k].filter(([id])=>!["name","nid","phone","addr","sum","start","months"].includes(id)&&!(OPT.includes(id)&&!f[id])).map(([id,l])=>`<tr><th>${l}</th><td colspan="3">${esc(f[id])||"—"}</td></tr>`).join("");
  const terms=k=="car"?["تسري الوثيقة على السيارة الموضحة بياناتها خلال مدة التأمين المحددة.","يلتزم المؤمَّن له بإبلاغ الشركة بأي حادث خلال 48 ساعة.","نوع التأمين «"+esc(f.use)+"»"+(f.cover!="—"?" بمستوى تغطية «"+esc(f.cover)+"»":"")+" وفق الشروط العامة والاستثناءات المرفقة.","لا تسري الوثيقة إذا استُخدمت السيارة في غير الغرض المبيَّن بها.","يحق للشركة إلغاء الوثيقة عند ثبوت تقديم بيانات غير صحيحة."]:["تغطي الوثيقة الأخطار المؤمَّن ضدها فقط خلال مدة التأمين.","يلتزم المؤمَّن له باتخاذ الاحتياطات المعقولة لمنع وقوع الخسارة.","يجب إخطار الشركة فور وقوع أي حادث أو خسارة.","يُحدد التعويض على أساس القيمة الفعلية بما لا يتجاوز مبلغ التأمين.","يحق للشركة إلغاء الوثيقة عند ثبوت تقديم بيانات غير صحيحة."];
  const c=r.c;$("doc").hidden=false;$("docbtns").hidden=false;curDoc=r;$("doc_edit").hidden=$("doc_del").hidden=!isAdmin();$("doc_del").textContent="🗑 حذف الوثيقة";$("doc_del").dataset.s="";prnSt();
  const nz=x=>x!=null&&String(x).trim()!==""&&x!=="—",E=x=>esc(x),p=r.pm;
- const kv=[["رقم الوثيقة",E(r.no)],["اسم المشترك",E(f.name)]];
- if(nz(f.insured))kv.push(["اسم المؤمَّن عليه",E(f.insured)]);
+ const kv=[["رقم الوثيقة",E(r.no)],["اسم المشترك",E(f.name)],["المجموعة",nz(f.insured)?E(f.insured):"—"],["حيازة",nz(f.hold)?E(f.hold):"-"]];
  if(nz(f.bene))kv.push(["اسم المستفيد",E(f.bene)]);
- kv.push(["العنوان",E(f.addr)],["مدة التأمين","من "+dmy(f.start)+" &nbsp; إلى "+dmy(r.end)+" &nbsp; ("+E(f.months)+" شهر)"]);
- const it=k=="car"?[["الماركة",f.brand],["الطراز",f.model],["سنة الصنع",f.year],["مبلغ التأمين",fw(f.sum)],["رقم الموتور",f.motor],["رقم اللوحة",f.plate],["رقم الشاسيه",f.chassis],["عدد الركاب",f.pax],["شكل الهيكل",f.body],["اللون",f.color],["الوقود",f.fuel],["عدد السلندرات",f.cyl],["السعة اللترية",f.cc],["جديدة / مستعملة",f.cond],["المحافظة",f.gov],["التحمل",dedText(f)]]:[["نوع التأمين",f.kind],["الشيء المؤمَّن عليه",f.item],["موقع الخطر",f.place],["مبلغ التأمين",fw(f.sum)],["التحمل",dedText(f)]];
- const cv=p&&p.rows&&p.rows.some(x=>x.on)?p.rows.filter(x=>x.on).map(x=>[x.n,fw(x.sum)]):[["التأمين",fw(f.sum)]];
- const pr=p?[["العملة","جنيه مصري"],["الاشتراك الصافي",fw(p.due)],...p.fees.filter(x=>x[1]>0).map(([n,x])=>[n,fw(x)]),["مصاريف الإصدار",fw(p.admin)],...(p.renFee?[["رسوم التجديد الإدارية",fw(p.renFee)]]:[])]:[["العملة","جنيه مصري"],["الاشتراك الصافي",fw(c.prem)],["رسم الدمغة",fw(c.stamp)],["رسوم الإشراف",fw(c.sup)],["مصاريف الإصدار",fw(c.fee)]];
+ kv.push(["العنوان",E(f.addr)],["مدة التأمين","من &nbsp;&nbsp; "+dmy(f.start)+" &nbsp;&nbsp; الثانية عشر ظهرًا &nbsp;&nbsp; إلى &nbsp;&nbsp; "+dmy(r.end)+" &nbsp;&nbsp; الثانية عشر ظهرًا"]);
+ const it=k=="car"?[
+  ["الماركة",f.brand],["الطراز",f.model],
+  ["سنة الصنع",f.year],["مبلغ التأمين",fw(f.sum)],
+  ["رقم الموتور",f.motor],["رقم اللوحة",f.plate],
+  ["رقم الشاسيه",f.chassis],["عدد الركاب",f.pax||"0"],
+  ["شكل الهيكل",f.body],["اللون",f.color],
+  ["الوقود",f.fuel],["عدد السلندرات",f.cyl],
+  ["السعة اللترية",f.cc],["جديدة / مستعملة",f.cond],
+  ["المحافظة",f.gov],["التحمل",dedText(f)]
+ ]:[["نوع التأمين",f.kind],["الشيء المؤمَّن عليه",f.item],["موقع الخطر",f.place],["مبلغ التأمين",fw(f.sum)],["التحمل",dedText(f)]];
+ const cv=p&&p.rows&&p.rows.some(x=>x.on)?p.rows.filter(x=>x.on).map(x=>[x.n,fw(x.sum)]):[["تأمين تكميلي",fw(f.sum)]];
+ const pr=p?[["العملة","جنيه مصري"],["الاشتراك الصافي",fw(p.due)],...p.fees.filter(x=>x[1]>0).map(([n,x])=>[n,fw(x)]),["مصاريف الإصدار",fw(p.admin)],...(p.renFee?[["رسوم التجديد الإدارية",fw(p.renFee)]]:[])]:[["العملة","جنيه مصري"],["الاشتراك الصافي",fw(c.prem)],["نصف الدمغة النسبية",fw(c.stamp)],["رسوم الإشراف والرقابة",fw(c.sup)],["مصاريف الإصدار",fw(c.fee)]];
  const tot=p?p.total:c.tot;
+ const raGrp=(r.ra&&r.ra.groups&&r.ra.groups.length)?r.ra.groups:[];
+ const raBox=raGrp.length?`<div class="bh">بيانات إعادة التأمين المعتمدة</div><div class="bx" style="font-size:.8rem">${raGrp.map(g=>{const rc=raCalc(g,r);return`<div><b>${E(g.id)}:</b> Ceded Net Premium: <b>${fw(rc.cPr)}</b> &nbsp;|&nbsp; &lt;RI Retention&gt;: <b>${fw(rc.retSI)}</b> (${n2(rc.retPct)}%) &nbsp;|&nbsp; قسط الاحتفاظ: <b>${fw(Math.max(0,rc.np-rc.cPr))}</b></div>`}).join("")}</div>`:"";
  const note=(r.closed?"⛔ وثيقة ملغاة بتاريخ "+dmy(r.closed.date):"")+(r.edited?(r.closed?" — ":"")+"آخر تعديل: "+dmy(r.edited)+" ("+E(r.editedBy)+")":"");
  $("doc").innerHTML=`<div class="pg">${docHead()}<div class="dt">${E(title)}</div>${note?`<div class="bn">${note}</div>`:""}
- <div class="kv">${kv.map(([l,v])=>`<b>${l}</b><i>:</i><span>${v}</span>`).join("")}</div>
- <div class="bh">${k=="car"?"بيانات السيارة المؤمَّن عليها":"بيانات الخطر المؤمَّن عليه"}</div>
- <div class="bx g2">${it.filter(x=>nz(x[1])).map(([l,v])=>`<div><b>${l}</b><i>:</i><span>${E(v).replace(/&amp;nbsp;/g," ")}</span></div>`).join("")}</div>
+ <div class="kv-mt">${kv.map(([l,v])=>`<b>${l}</b><i>:</i><span>${v}</span>`).join("")}</div>
+ <div class="bh">${k=="car"?"بيانات السيارة المؤمن عليها":"بيانات الخطر المؤمن عليه"}</div>
+ <div class="bx g2-mt">${it.filter(x=>nz(x[1])).map(([l,v])=>`<div><b>${l}</b><i>:</i><span>${E(v).replace(/&amp;nbsp;/g," ")}</span></div>`).join("")}</div>
  <table class="cv"><tr><th>التغطيات</th><th>مبلغ التأمين</th></tr>${cv.map(([n,x])=>`<tr><td>${E(n)}</td><td>${x}</td></tr>`).join("")}</table>
  <div class="bh">حساب الاشتراك</div>
- <div class="bx">${pr.map(([l,v])=>`<div class="r"><b>${E(l)}</b><i>:</i><span>${v}</span></div>`).join("")}<div class="r tot"><b>إجمالي الاشتراك</b><i>:</i><span><b>${fw(tot)}</b></span></div><div class="wd">${tafqeet(tot)}</div></div>
- <div class="sg2"><div class="kv" style="margin:0">${nz(f.prod)?`<b>اسم وسيط التأمين</b><i>:</i><span>${E(f.prod)}</span>`:""}<b>المُصدِر</b><i>:</i><span>${E(r.by)}</span><b>تحريرًا في</b><i>:</i><span>${dmy(r.date)}</span><b>مرفق</b><i>:</i><span>الشروط الأساسية والخاصة</span></div><div class="st">الحمد للتأمين العام<br>توقيع وختم الشركة</div></div>
- <div class="pf"><span>الحمد للتأمين العام</span><span>صفحة 1 من 2</span></div></div>
- <div class="pg">${docHead()}<div class="dt">${E(title)}</div><div class="pn"><b>وثيقة رقم:</b> ${E(r.no)}</div>
+ <div class="bx">${pr.map(([l,v])=>`<div class="r-mt"><b>${E(l)}</b><i>:</i><span class="val">${v}</span><span></span></div>`).join("")}<div class="r-mt tot"><b>إجمالي الاشتراك</b><i>:</i><span class="val"><b>${fw(tot)}</b></span><span></span></div><div class="wd">${tafqeet(tot)}</div></div>
+ ${raBox}
+ <div class="sg2-mt">
+  <div class="kv-mt" style="margin:0">
+   <b>اسم وسيط التأمين</b><i>:</i><span>${nz(f.prod)?E(f.prod):"مباشر"}</span>
+   <b>المُصدِر</b><i>:</i><span>${E(r.by)}</span>
+   <b>تحريراً في</b><i>:</i><span>${dmy(r.date)}</span>
+   <b>مرفق</b><i>:</i><span>الشروط الأساسية والخاصة</span>
+  </div>
+  <div class="stamp-box">
+   <div><b>الحمد للتأمين العام</b><br>نظام التأمين العام</div>
+   <div class="stamp-oval">الحمد للتأمين العام<br>نظام التأمين العام<br>إصدار سيارات / عام</div>
+  </div>
+ </div>
+ ${docFoot(1,2)}</div>
+ <div class="pg">${docHead()}<div class="dt">${E(title)}</div><div class="pn"><b>وثيقة رقم :</b> ${E(r.no)}</div>
  ${r.imgs&&r.imgs.length?`<h4>المرفقات</h4><div class="thumbs">${r.imgs.map(s=>`<img src="${s}" alt="مرفق">`).join("")}</div>`:""}
  ${termsHtml(r,terms)}
- <div class="sig"><div><span>توقيع المؤمَّن له</span></div><div><span>توقيع وختم الشركة</span></div></div>
- <div class="pf"><span>الحمد للتأمين العام</span><span>صفحة 2 من 2</span></div></div>`;
+ <div class="sg2-mt" style="margin-top:18px">
+  <div><b>توقيع المشترك</b><br><br>.........................</div>
+  <div class="stamp-box">
+   <div class="stamp-oval">الحمد للتأمين العام<br>نظام التأمين العام<br>معتمد ومختوم</div>
+  </div>
+ </div>
+ ${docFoot(2,2)}</div>`;
  $("doc").scrollIntoView({behavior:"smooth"});
 }
 function renderList(){}
@@ -1099,7 +1264,35 @@ function premRows(f,c){
 }
 const gv=(i,k)=>{const e=$("pr_grid").querySelector(`[data-i="${i}"] [data-f="${k}"]`);return e.type=="checkbox"?e.checked:(+e.value||0)};
 const readRows=()=>pend.rows.map((r,i)=>({...r,...Object.fromEntries(["on","sum","rate","man","ann","d","l","t","cp","cman","cm"].map(k=>[k,gv(i,k)]))}));
-function premCompute(st,m,mc,mv){
+const FEE_ITEMS=["مصاريف الاصدار",...FEES.map(x=>x[0])];
+function renderFeesEditor(px={}){
+ const ov=px.feeOverrides||{};
+ $("pr_fees_editor").innerHTML=FEE_ITEMS.map((name,idx)=>{
+  const item=ov[name]||{man:false,val:0};
+  return `<div class="pr-fee-row" data-fidx="${idx}">
+   <label>${esc(name)}</label>
+   <input type="number" step="any" min="0" data-fk="val" value="${item.man?item.val:""}" ${item.man?"":"disabled"}>
+   <label class="pr-man-chk"><input type="checkbox" data-fk="man" ${item.man?"checked":""}> يدوي</label>
+  </div>`;
+ }).join("");
+}
+function readPremExtras(){
+ const feeOverrides={};
+ document.querySelectorAll("#pr_fees_editor .pr-fee-row").forEach(row=>{
+  const name=FEE_ITEMS[+row.dataset.fidx];
+  const man=row.querySelector('[data-fk="man"]').checked;
+  const val=Math.max(0,+row.querySelector('[data-fk="val"]').value||0);
+  if(name)feeOverrides[name]={man,val};
+ });
+ const discPct=Math.max(0,Math.min(100,+$("pr_disc_pct").value||0));
+ const discAmt=Math.max(0,+$("pr_disc_amt").value||0);
+ const discFees=Math.max(0,+$("pr_disc_fees").value||0);
+ const issueNote=($("pr_issue_note").value||"").trim();
+ const execCode=($("pr_exec_code").value||"").trim();
+ const stopAuto=$("pr_stop_auto").checked;
+ return{feeOverrides,discPct,discAmt,discFees,issueNote,execCode,stopAuto};
+}
+function premCompute(st,m,mc,mv,ex={}){
  const k=m/12,out=[];let P=0,D=0,L=0,T=0,CB=0,CC=0;
  st.forEach(r=>{
   if(!r.on){out.push({...r,annual:0,net:0,tax:0,comm:0,due:0});return}
@@ -1107,8 +1300,26 @@ function premCompute(st,m,mc,mv){
   P+=p;D+=dd;L+=ll;T+=tax;if(r.basic)CB+=comm;else CC+=comm;
   out.push({...r,annual,net,tax,comm,due:net+tax});
  });
- const net=P-D+L,due=mc?mv:net+T,fees=FEES.map(([n,p,f])=>[n,due>0?(p?due*p/100:(f||0)):0]),feesSub=fees.reduce((a,x)=>a+x[1],0),admin=due>0?ISSUE:0;
- return{rows:out,annual:out.reduce((a,r)=>a+r.annual,0),P,D,L,net,tax:T,due,comm:CB+CC,commB:CB,commC:CC,fees,feesSub,admin,total:due+feesSub+admin};
+ const rawNet=P-D+L;
+ const discPctVal=Math.max(0,rawNet*((ex.discPct||0)/100));
+ const discAmtVal=Math.max(0,ex.discAmt||0);
+ const premDisc=Math.min(Math.max(0,rawNet),discPctVal+discAmtVal);
+ const net=Math.max(0,rawNet-premDisc);
+ const taxScale=(rawNet>0)?(net/rawNet):0;
+ const effTax=T*taxScale;
+ const due=mc?mv:(net+effTax);
+ const ov=ex.feeOverrides||{};
+ const fees=FEES.map(([n,p,f])=>{
+  const autoVal=due>0?(p?due*p/100:(f||0)):0;
+  const o=ov[n];
+  return [n,(o&&o.man)?Math.max(0,+o.val||0):autoVal];
+ });
+ const feesSub=fees.reduce((a,x)=>a+x[1],0);
+ const issueOv=ov["مصاريف الاصدار"];
+ const admin=(issueOv&&issueOv.man)?Math.max(0,+issueOv.val||0):(due>0?ISSUE:0);
+ const totalDisc=premDisc+(ex.discFees||0);
+ const total=Math.max(0,due+feesSub+admin-(ex.discFees||0));
+ return{rows:out,annual:out.reduce((a,r)=>a+r.annual,0),P,D:D+premDisc,L,net,tax:effTax,due,comm:CB+CC,commB:CB,commC:CC,fees,feesSub,admin,premDisc,totalDisc,total,ex};
 }
 function premUI(){
  const f=pend.f,car=cur=="car",o=edit&&edit.orig,same=!!(o&&o.pm&&o.pm.rows&&o.pm.rows[0]&&o.pm.rows[0].d!==undefined&&["sum","months","use","kind","cover","year"].every(k=>String(o.f[k]??"")==String(f[k]??"")));pend.rows=same?o.pm.rows.map(r=>({...r})):premRows(f,cur);
@@ -1117,12 +1328,36 @@ function premUI(){
  const H=["","التغطية","مبلغ التأمين","النسبة %","يدوي","القسط السنوي","خصم %","تحميل %","ضريبة %","عمولة %","يدوي","العمولة","القسط المستحق للمدة"];
  const I=(k,v)=>`<input type="number" data-f="${k}" value="${v}" step="any" min="0">`,C=(k,v)=>`<input type="checkbox" data-f="${k}"${v?" checked":""}>`;
  $("pr_grid").innerHTML="<tr>"+H.map(h=>`<th>${h}</th>`).join("")+"</tr>"+pend.rows.map((r,i)=>`<tr data-i="${i}"><td>${C("on",r.on)}</td><td>${esc(r.n)}</td><td>${I("sum",r.sum)}</td><td>${I("rate",r.rate)}</td><td>${C("man",r.man)}</td><td>${I("ann",r.ann)}</td><td>${I("d",r.d)}</td><td>${I("l",r.l)}</td><td>${I("t",r.t)}</td><td>${I("cp",r.cp)}</td><td>${C("cman",r.cman)}</td><td>${I("cm",r.cm||0)}</td><td class="dc">0.00</td></tr>`).join("");
- $("pr_mc").checked=!!(same&&o.pm.mc);$("pr_mv").value=same&&o.pm.mc?o.pm.mv:"";$("pr_err").textContent="";
+ $("pr_mc").checked=!!(same&&o.pm.mc);$("pr_mv").value=same&&o.pm.mc?o.pm.mv:"";
+ const px=(same&&o.pm.ex)?o.pm.ex:{};
+ renderFeesEditor(px);
+ $("pr_issue_note").value=px.issueNote||"";
+ $("pr_exec_code").value=px.execCode||"";
+ $("pr_stop_auto").checked=!!px.stopAuto;
+ $("pr_disc_pct").value=px.discPct||0;
+ $("pr_disc_amt").value=px.discAmt||0;
+ $("pr_disc_fees").value=px.discFees||0;
+ $("pr_err").textContent="";
  $("p-ins").hidden=true;$("p-terms").hidden=true;$("p-prem").hidden=false;premCalc();window.scrollTo(0,0);
 }
 function premCalc(){
  const mc=$("pr_mc").checked;$("pr_mv").disabled=!mc;
- const s=premCompute(readRows(),pend.m,mc,+$("pr_mv").value||0);
+ const ex=readPremExtras();
+ const s=premCompute(readRows(),pend.m,mc,+$("pr_mv").value||0,ex);
+ $("pr_disc_total").value=n2(s.totalDisc);
+ document.querySelectorAll("#pr_fees_editor .pr-fee-row").forEach(row=>{
+  const name=FEE_ITEMS[+row.dataset.fidx];
+  const man=row.querySelector('[data-fk="man"]').checked;
+  const inp=row.querySelector('[data-fk="val"]');
+  inp.disabled=!man;
+  if(!man){
+   if(name==="مصاريف الاصدار")inp.value=s.admin.toFixed(2);
+   else{
+    const found=s.fees.find(x=>x[0]===name);
+    inp.value=found?found[1].toFixed(2):"0.00";
+   }
+  }
+ });
  s.rows.forEach((r,i)=>{
   const tr=$("pr_grid").querySelector(`[data-i="${i}"]`),q=k=>tr.querySelector(`[data-f="${k}"]`);
   ["sum","rate","man","ann","d","l","t","cp","cman","cm"].forEach(k=>q(k).disabled=!r.on);
@@ -1138,11 +1373,26 @@ function premCalc(){
   +row("yl",["","","","",n2(s.commB),"","","","","عمولة أساسية"])+row("yl",["","","","",n2(s.commC),"","","","","عمولة تكميلية"])
   +row("sb",["","","","",n2(s.comm),"","","","المجموع الفرعي",""])
   +s.fees.map(([n,x])=>row("yl",["","","","","","","",n2(x),"",n])).join("")
-  +row("yl",["",n2(s.admin),"","","","","","","","مصاريف الإصدار"])
+  +row("yl",["",n2(s.admin),"","","","","","","","مصاريف الاصدار"])
+  +row("yl",["","","",n2(s.totalDisc),"","","","","","إجمالي الخصومات"])
   +row("sb",["","","","","","","",n2(s.feesSub),"المجموع الفرعي",""])
   +row("gr",[n2(s.total),n2(s.admin),n2(s.L),n2(s.D),n2(s.comm),n2(s.net),n2(s.annual),n2(s.feesSub),"","المجموع"]);
  return s;
 }
+document.querySelectorAll(".pr-tab").forEach(btn=>{
+ btn.onclick=()=>{
+  document.querySelectorAll(".pr-tab").forEach(b=>b.classList.toggle("active",b===btn));
+  const t=btn.dataset.prtab;
+  $("pr_tab_other").hidden=t!=="other";
+  $("pr_tab_disc").hidden=t!=="disc";
+ };
+});
+$("pr_fees_editor").addEventListener("input",premCalc);
+$("pr_fees_editor").addEventListener("change",premCalc);
+["pr_issue_note","pr_exec_code","pr_stop_auto","pr_disc_pct","pr_disc_amt","pr_disc_fees"].forEach(id=>{
+ $(id).addEventListener("input",premCalc);
+ $(id).addEventListener("change",premCalc);
+});
 $("pr_grid").addEventListener("input",premCalc);$("pr_grid").addEventListener("change",premCalc);
 $("pr_mc").onchange=$("pr_mv").oninput=$("pr_go").onclick=$("pr_calc").onclick=premCalc;
 $("pr_back").onclick=()=>{$("p-prem").hidden=true;$("p-terms").hidden=false;window.scrollTo(0,0)};
@@ -1153,7 +1403,7 @@ $("pr_issue").onclick=()=>{
  if(!s.rows.some(r=>r.on)){e.textContent="اختر تغطية واحدة على الأقل";return}
  if(!(s.due>0)){e.textContent="القسط المستحق يجب أن يكون أكبر من صفر";return}
  const f=pend.f,rf=renew?Math.max(0,+renew.fee||0):0,no=edit?edit.no:(renew&&renew.mode=="same"?renew.no:nextNo(cur));
- const r={no,cur,f,c:{tot:s.total+rf,prem:s.due,stamp:0,sup:0,fee:s.admin+rf},pm:{rows:s.rows.map(x=>({n:x.n,on:x.on,sum:x.sum,rate:x.rate,annual:x.annual,net:x.net,man:x.man,ann:x.ann,d:x.d,l:x.l,t:x.t,cp:x.cp,cman:x.cman,cm:x.cm,basic:x.basic})),mc:$("pr_mc").checked,mv:+$("pr_mv").value||0,due:s.due,fees:s.fees,admin:s.admin,renFee:rf,total:s.total+rf},tm:pend.tm,imgs:pend.imgs,end:addMonths(f.start,+f.months),date:today(),by:me.n,byU:me.u};
+ const r={no,cur,f,c:{tot:s.total+rf,prem:s.due,stamp:0,sup:0,fee:s.admin+rf},pm:{rows:s.rows.map(x=>({n:x.n,on:x.on,sum:x.sum,rate:x.rate,annual:x.annual,net:x.net,man:x.man,ann:x.ann,d:x.d,l:x.l,t:x.t,cp:x.cp,cman:x.cman,cm:x.cm,basic:x.basic})),mc:$("pr_mc").checked,mv:+$("pr_mv").value||0,ex:s.ex,premDisc:s.premDisc,totalDisc:s.totalDisc,due:s.due,fees:s.fees,admin:s.admin,renFee:rf,total:s.total+rf},tm:pend.tm,imgs:pend.imgs,end:addMonths(f.start,+f.months),date:today(),by:me.n,byU:me.u};
  custAuto(f);
  let rmsg="";
  if(edit){audit("doc-edit",edit.no);const o=edit.orig;Object.assign(r,{date:o.date,by:o.by,byU:o.byU,edited:today(),editedBy:me.n,printed:o.printed,lastPrint:o.lastPrint});docs[docs.findIndex(d=>d.no==edit.no)]=r}
@@ -2049,7 +2299,7 @@ $("ri_save").onclick=()=>{
 };
 /* ---------- policy reinsurance account ---------- */
 const RAK=t=>/Quota/i.test(t)?"QS":/Surplus/i.test(t)?"SP":/Excess/i.test(t)?"XL":"FA";
-const RAN={QS:"Quota Share (حصص نسبية)",SP:"الفائض (Surplus)",XL:"Excess of Loss on Retention",FA:"اختيارية (Facultative)"};
+const RAN={QS:"Quota Share (حصص نسبية)",SP:"الفائض (Surplus)",XL:"Excess of Loss on Retention",FA:"اختيارية (Facultative)",MN:"توزيع مانيوال (بدون اتفاقية)"};
 const RAT={P:["QS","SP"],N:["XL"],F:["FA"]},RAO={QS:1,SP:2,XL:3,FA:4};
 let raDoc=null,raG=null,raIdx=-1,raSel=-1;
 const raFind=()=>myDocs().find(d=>d.no==$("ra_p").value.trim());
@@ -2060,13 +2310,38 @@ const raItems=d=>d.cur=="car"?["رقم الشاسيه: "+(d.f.chassis||d.f.plate
 const raItemsTxt=(g,d)=>(g.items==="ALL"?raItems(d):(g.items||[])).join("، ");
 const raGroups=()=>(raDoc&&raDoc.ra&&raDoc.ra.groups)||[];
 const raPrem=d=>+((d.pm?d.pm.due:d.c.prem)||0);
+let raEditMode=false,raToastTimer=null;
+function showRaToast(title,msg){
+ const t=$("ra_toast");if(!t)return;
+ $("ra_toast_t").textContent=title||"تم التعديل بنجاح!";
+ $("ra_toast_m").textContent=msg||"تم تفعيل Ceded Net Premium و RI Retention وتحديث الوثيقة بنجاح.";
+ t.hidden=false;
+ clearTimeout(raToastTimer);
+ raToastTimer=setTimeout(()=>{t.hidden=true},5500);
+}
+if($("ra_toast_x"))$("ra_toast_x").onclick=()=>{$("ra_toast").hidden=true};
+
 function raCalc(g,d){
  const risks=Math.max(1,Math.floor(+g.risks)||1),base=(g.basis=="PML"?+g.pml:+g.si)||0,per=base/risks,np=+g.np||0;
  let rem=per,cSI=0,cPr=0,cm=0;const rows=[];
  g.rows.forEach(r=>{
-  const ag=ris.find(x=>x.no==r.ag),m=[];let ced=0,prem=0,limit=0;
-  if(!ag)m.push("الاتفاقية غير موجودة");
-  else{
+  const isManualRow=(r.k==="MN"||r.isManual||!r.ag);
+  const ag=isManualRow?null:ris.find(x=>x.no==r.ag),m=[];let ced=0,prem=0,limit=0,comm=0;
+  if(isManualRow){
+   let w=0;
+   if(r.siVal!=null&&r.siVal!==""){
+    w=Math.max(0,+r.siVal||0)/risks;
+   }else{
+    w=per*(+r.pct||0)/100;
+   }
+   ced=Math.min(w,rem);
+   if(w>rem+1e-6)m.push("تجاوز المتبقي 100% — تم تقليص الإسناد");
+   prem=(r.premVal!=null&&r.premVal!=="")?Math.max(0,+r.premVal||0):(per>0?np*ced/per:0);
+   comm=(r.commVal!=null&&r.commVal!=="")?Math.max(0,+r.commVal||0):(prem*(+r.commPct||0)/100);
+   rem-=ced;
+  }else if(!ag){
+   m.push("الاتفاقية غير موجودة");
+  }else{
    if(!raOk(ag,d))m.push("الاتفاقية خارج القسم أو فترة السريان");
    const cap=+ag.l>0?+ag.l:Infinity;limit=+ag.l||0;
    if(r.k=="XL")prem=+r.prem||0;
@@ -2081,20 +2356,35 @@ function raCalc(g,d){
     if(r.k=="SP"&&!man&&rem<=(+ag.k||0))m.push("الخطر ضمن حد الاحتفاظ — لا إسناد");
     prem=per>0?np*ced/per:0;rem-=ced;
    }
+   comm=ag&&r.k!="XL"?prem*(+ag.m||0)/100:0;
   }
-  const comm=ag&&r.k!="XL"?prem*(+ag.m||0)/100:0;
   cSI+=ced*risks;cPr+=prem;cm+=comm;
-  rows.push({...r,ag,ced:ced*risks,pct:per>0?ced/per*100:0,prem,comm,limit,msg:m.join("، ")});
+  rows.push({...r,isManualRow,ag,ced:ced*risks,pct:per>0?ced/per*100:0,prem,comm,limit,msg:m.join("، ")});
  });
- return{risks,base,per,np,rows,cSI,retSI:base-cSI,retPct:base>0?100-cSI/base*100:100,cPr,cm,net:cPr-cm};
+ let retSI=base-cSI,retPct=base>0?100-cSI/base*100:100;
+ if(g.retMan){
+  if(g.retPct!=null&&g.retPct!==""){
+   retPct=Math.min(100,Math.max(0,+g.retPct||0));
+   retSI=base*retPct/100;
+   cSI=Math.max(0,base-retSI);
+  }else if(g.retSI!=null&&g.retSI!==""){
+   retSI=Math.min(base,Math.max(0,+g.retSI||0));
+   retPct=base>0?(retSI/base*100):100;
+   cSI=Math.max(0,base-retSI);
+  }
+ }
+ if(g.cdMan&&g.cdVal!=null&&g.cdVal!==""){
+  cPr=Math.max(0,+g.cdVal||0);
+ }
+ return{risks,base,per,np,rows,cSI,retSI,retPct,cPr,cm,net:cPr-cm};
 }
 function raUI(){
  if(!isAdmin()){show("home");return}
  $("ra_pl").innerHTML=myDocs().map(d=>`<option value="${esc(d.no)}">${esc(d.f.name)}</option>`).join("");
- raDoc=null;$("ra_p").value="";$("ra_c").value="";$("ra_i").value="";$("ra_s").value="";$("ra_err").textContent="";$("ra_main").hidden=true;$("ra_doc").innerHTML="";
+ raDoc=null;raEditMode=false;$("ra_p").value="";$("ra_c").value="";$("ra_i").value="";$("ra_s").value="";$("ra_err").textContent="";$("ra_main").hidden=true;$("ra_doc").innerHTML="";
 }
 function raLoad(){
- const d=raFind();raDoc=d||null;
+ const d=raFind();raDoc=d||null;raEditMode=false;
  $("ra_c").value=d?d.f.name:"";
  $("ra_i").value=d?(d.cur=="car"?"سيارة — "+d.f.use+" — "+d.f.plate:"عام — "+d.f.kind)+" | "+d.f.start+" ← "+d.end:"";
  $("ra_s").value=d?fmt(d.f.sum)+" / "+fmt(raPrem(d)):"";
@@ -2107,39 +2397,74 @@ function raTree(){
  $("ra_tree").innerHTML='<div class="ra-n ra-m">🗂 <b>إعادة التأمين</b> (Top)</div><div class="ra-c">'
   +gs.map((g,i)=>`<div class="ra-n${raIdx==i?" on":""}" data-g="${i}">📘 ${esc(g.id)}${g.fixed?" ✔":""}</div><div class="ra-c"><div class="ra-n ra-m">📗 ${esc(loc)}</div></div>`).join("")
   +`<div class="ra-n${raIdx<0?" on":""}" data-g="new">📗 [مجموعة خطر جديدة]</div></div>`;
- $("ra_tree").querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>raOpen(x.dataset.g=="new"?-1:+x.dataset.g));
+ $("ra_tree").querySelectorAll("[data-g]").forEach(x=>x.onclick=()=>{raEditMode=false;raOpen(x.dataset.g=="new"?-1:+x.dataset.g)});
 }
 function raOpen(i){
  const d=raDoc,gs=raGroups();raIdx=i;raSel=-1;
- raG=i>=0&&gs[i]?JSON.parse(JSON.stringify(gs[i])):{id:"risk"+(Math.max(0,...gs.map(g=>+String(g.id).replace(/\D/g,"")||0))+1),desc:"",items:"ALL",basis:"",type:"",si:+d.f.sum||0,pml:+d.f.sum||0,np:raPrem(d),risks:1,man:false,rows:[],fixed:false,posted:null};
+ raG=i>=0&&gs[i]?JSON.parse(JSON.stringify(gs[i])):{id:"risk"+(Math.max(0,...gs.map(g=>+String(g.id).replace(/\D/g,"")||0))+1),desc:"",items:"ALL",basis:"",type:"",si:+d.f.sum||0,pml:+d.f.sum||0,np:raPrem(d),risks:1,man:false,cdMan:false,cdVal:null,retMan:false,retPct:null,retSI:null,rows:[],fixed:false,posted:null};
  raFill();raTree();
+}
+function raSyncCdLock(){
+ const cd=$("ra_cd"),bd=$("ra_cd_badge");
+ if(!cd)return;
+ const active=raEditMode||!!(raG&&raG.cdMan);
+ cd.readOnly=!active;
+ cd.classList.toggle("active-field",active);
+ if(bd)bd.textContent=active?"(مُفعَّل للتعديل)":"";
 }
 function raFill(){
  const g=raG,names=raItems(raDoc),all=g.items==="ALL";
  $("ra_h").textContent="مجموعة الخطر — "+g.id+(raIdx<0?" (جديدة)":"");
  $("ra_ds").value=g.desc;$("ra_bs").value=g.basis;$("ra_ty").value=g.type;$("ra_si").value=g.si;$("ra_pm").value=g.pml;$("ra_np").value=g.np;$("ra_rk").value=g.risks;$("ra_man").checked=!!g.man;
  $("ra_il").innerHTML=`<label style="display:block"><input type="checkbox" id="ra_all" style="width:auto"${all?" checked":""}> جميع البنود</label>`+names.map(n=>`<label style="display:block;margin-right:18px"><input type="checkbox" data-it="${esc(n)}" style="width:auto"${all||(Array.isArray(g.items)&&g.items.includes(n))?" checked":""}> ${esc(n)}</label>`).join("");
- $("ra_ferr").textContent="";$("ra_pp").innerHTML="";$("ra_addw").hidden=true;$("ra_fm").hidden=false;$("ra_pcard").hidden=false;raProt();
+ $("ra_ferr").textContent="";$("ra_pp").innerHTML="";$("ra_addw").hidden=true;if($("ra_manw"))$("ra_manw").hidden=true;$("ra_fm").hidden=false;$("ra_pcard").hidden=false;
+ raSyncCdLock();
+ raProt();
 }
 function raRead(){
  const g=raG;g.desc=$("ra_ds").value.trim();g.basis=$("ra_bs").value;g.type=$("ra_ty").value;g.si=+$("ra_si").value||0;g.pml=+$("ra_pm").value||0;g.np=+$("ra_np").value||0;g.risks=Math.floor(+$("ra_rk").value)||1;g.man=$("ra_man").checked;
+ if(!$("ra_cd").readOnly){
+  g.cdMan=true;
+  g.cdVal=+$("ra_cd").value||0;
+ }
  const its=[...$("ra_il").querySelectorAll("[data-it]")],ck=its.filter(x=>x.checked);
  g.items=$("ra_all").checked||ck.length==its.length?"ALL":ck.map(x=>x.dataset.it);
 }
 function raProt(){
- const d=raDoc,g=raG,c=raCalc(g,d);$("ra_cd").value=n2(c.cPr);
+ const d=raDoc,g=raG,c=raCalc(g,d);
+ raSyncCdLock();
+ if(document.activeElement!==$("ra_cd")){
+  $("ra_cd").value=g.cdMan&&g.cdVal!=null?(+g.cdVal).toFixed(2):c.cPr.toFixed(2);
+ }
+ const retActive=raEditMode||!!g.retMan;
  const th=["الموقع","مبلغ التأمين","الوثيقة الخارجية","الوصف","النوع","نسبة ريترو %","مبلغ تأمين الإعادة","XOL حدود","قسط الإعادة","العمولة","رسالة","اختيار"],span=c.rows.length+1;
  let h="<table><thead><tr>"+th.map(x=>`<th>${x}</th>`).join("")+"</tr></thead><tbody>";
- h+=`<tr><td rowspan="${span}" style="background:#90ee90;font-weight:700">${esc(g.id)}<br><small>${esc(raLoc(d))}</small></td><td rowspan="${span}" style="background:#ffc9ad;text-align:center">${n2(c.base)}</td><td></td><td></td><td>&lt;RI Retention&gt;</td><td>${n2(c.retPct)}</td><td>${n2(c.retSI)}</td><td>0.00</td><td>${n2(c.np-c.cPr)}</td><td></td><td></td><td></td></tr>`;
+ const retPctCell=retActive?`<input type="number" min="0" max="100" step="any" data-ret-pct value="${+c.retPct.toFixed(4)}">`:n2(c.retPct);
+ const retSICell=retActive?`<input type="number" min="0" step="any" data-ret-si value="${+c.retSI.toFixed(2)}">`:n2(c.retSI);
+ h+=`<tr class="${retActive?"ri-ret-active":""}"><td rowspan="${span}" style="background:#90ee90;font-weight:700">${esc(g.id)}<br><small>${esc(raLoc(d))}</small></td><td rowspan="${span}" style="background:#ffc9ad;text-align:center">${n2(c.base)}</td><td></td><td></td><td style="font-weight:700;color:${retActive?"#1d4ed8":"inherit"}">&lt;RI Retention&gt;${retActive?'<br><small style="color:#16a34a">مُفعَّل</small>':""}</td><td>${retPctCell}</td><td>${retSICell}</td><td>0.00</td><td>${n2(Math.max(0,c.np-c.cPr))}</td><td></td><td></td><td style="text-align:center"><input type="radio" name="ra_r" data-rs="-2" style="width:auto"${raSel==-2?" checked":""} title="تحديد صف RI Retention"></td></tr>`;
  c.rows.forEach((r,i)=>{
-  const ed=(g.man||r.man)&&r.k!="XL";
-  h+=`<tr><td>${esc(r.ag?r.ag.no:r.ag||"—")}</td><td>${esc(r.ag?r.ag.n:"—")}</td><td>${esc(RAN[r.k])}</td><td>${r.k=="XL"?"—":ed?`<input type="number" min="0" max="100" step="any" data-rp="${i}" value="${+r.pct.toFixed(4)}">`:n2(r.pct)}</td><td>${n2(r.ced)}</td><td>${r.k=="XL"?n2(r.limit):"0.00"}</td><td>${r.k=="XL"?`<input type="number" min="0" step="any" data-rq="${i}" value="${+r.prem||0}">`:n2(r.prem)}</td><td>${n2(r.comm)}</td><td style="color:#b00020;font-size:.8rem">${esc(r.msg)}</td><td style="white-space:nowrap"><input type="radio" name="ra_r" data-rs="${i}" style="width:auto"${raSel==i?" checked":""}> <button type="button" class="btn sm alt" data-rm="${i}" title="خصائص الحماية — تعديل نسبة الإسناد">🔍</button></td></tr>`;
+  if(r.isManualRow){
+   const extDoc=r.reinsName?esc(r.reinsName):"مانيوال (بدون اتفاقية)";
+   const descTxt=r.note?esc(r.note):"توزيع مانيوال مباشر";
+   h+=`<tr style="background:#f0f9ff"><td><b>${extDoc}</b></td><td>${descTxt}</td><td><span style="color:#0369a1;font-weight:700">${esc(RAN.MN)}</span></td><td><input type="number" min="0" max="100" step="any" data-mp="${i}" value="${+r.pct.toFixed(4)}" style="max-width:95px"></td><td><input type="number" min="0" step="any" data-ms="${i}" value="${+r.ced.toFixed(2)}" style="max-width:115px"></td><td>—</td><td><input type="number" min="0" step="any" data-mq="${i}" value="${+r.prem.toFixed(2)}" style="max-width:105px"></td><td><input type="number" min="0" step="any" data-mc="${i}" value="${+r.comm.toFixed(2)}" style="max-width:95px"></td><td style="color:#b00020;font-size:.8rem">${esc(r.msg)}</td><td style="white-space:nowrap"><input type="radio" name="ra_r" data-rs="${i}" style="width:auto"${raSel==i?" checked":""}></td></tr>`;
+  }else{
+   const ed=(g.man||r.man||raEditMode)&&r.k!="XL";
+   h+=`<tr><td>${esc(r.ag?r.ag.no:r.ag||"—")}</td><td>${esc(r.ag?r.ag.n:"—")}</td><td>${esc(RAN[r.k])}</td><td>${r.k=="XL"?"—":ed?`<input type="number" min="0" max="100" step="any" data-rp="${i}" value="${+r.pct.toFixed(4)}">`:n2(r.pct)}</td><td>${n2(r.ced)}</td><td>${r.k=="XL"?n2(r.limit):"0.00"}</td><td>${r.k=="XL"?`<input type="number" min="0" step="any" data-rq="${i}" value="${+r.prem||0}">`:n2(r.prem)}</td><td>${n2(r.comm)}</td><td style="color:#b00020;font-size:.8rem">${esc(r.msg)}</td><td style="white-space:nowrap"><input type="radio" name="ra_r" data-rs="${i}" style="width:auto"${raSel==i?" checked":""}> <button type="button" class="btn sm alt" data-rm="${i}" title="خصائص الحماية — تعديل نسبة الإسناد">🔍</button></td></tr>`;
+  }
  });
- h+=`</tbody></table><div class="calc"><div>المسند (مبلغ التأمين)<b>${fmt(c.cSI)}</b></div><div>قسط الإعادة<b>${fmt(c.cPr)}</b></div><div>عمولة الإعادة<b>${fmt(c.cm)}</b></div><div class="tot">صافي المستحق لمعيدي التأمين<b>${fmt(c.net)}</b></div></div>`;
+ h+=`</tbody></table><div class="calc"><div>المسند (مبلغ التأمين)<b>${fmt(c.cSI)}</b></div><div>قسط الإعادة (Ceded Net Premium)<b>${fmt(c.cPr)}</b></div><div>عمولة الإعادة<b>${fmt(c.cm)}</b></div><div class="tot">صافي المستحق لمعيدي التأمين<b>${fmt(c.net)}</b></div></div>`;
  $("ra_prot").innerHTML=h;
  const po=raIdx>=0&&g.fixed;$("ra_post").disabled=!po||!!g.posted;$("ra_post").textContent=g.posted?"تم رفع القسط ✔":"رفع قسط التأمين";
 }
-$("ra_fm").addEventListener("input",()=>{raRead();raProt()});
+$("ra_fm").addEventListener("input",e=>{
+ if(e.target.id==="ra_cd"){
+  raG.cdMan=true;
+  raG.cdVal=Math.max(0,+$("ra_cd").value||0);
+  raProt();
+  return;
+ }
+ raRead();raProt();
+});
 $("ra_fm").addEventListener("change",e=>{
  if(e.target.id=="ra_all")$("ra_il").querySelectorAll("[data-it]").forEach(x=>x.checked=e.target.checked);
  if(e.target.id=="ra_all"||e.target.dataset.it!=null){
@@ -2153,14 +2478,105 @@ $("ra_man").addEventListener("change",()=>{if($("ra_man").checked){raRead();cons
 $("ra_prot").addEventListener("change",e=>{
  const t=e.target;
  if(t.dataset.rs!=null)raSel=+t.dataset.rs;
- else if(t.dataset.rp!=null){raG.rows[+t.dataset.rp].pct=Math.min(100,Math.max(0,+t.value||0));raProt()}
+ else if(t.dataset.retPct!=null){
+  const pct=Math.min(100,Math.max(0,+t.value||0));
+  const base=(raG.basis=="PML"?+raG.pml:+raG.si)||0;
+  raG.retMan=true;raG.retPct=pct;raG.retSI=+(base*pct/100).toFixed(2);
+  if(raG.rows.length===1&&raG.rows[0].k!=="XL"){raG.rows[0].man=true;raG.rows[0].pct=+(100-pct).toFixed(4)}
+  raProt();
+ }
+ else if(t.dataset.retSi!=null){
+  const base=(raG.basis=="PML"?+raG.pml:+raG.si)||0;
+  const rsi=Math.min(base,Math.max(0,+t.value||0));
+  const pct=base>0?(rsi/base*100):100;
+  raG.retMan=true;raG.retSI=rsi;raG.retPct=+pct.toFixed(4);
+  if(raG.rows.length===1&&raG.rows[0].k!=="XL"){raG.rows[0].man=true;raG.rows[0].pct=+(100-pct).toFixed(4)}
+  raProt();
+ }
+ else if(t.dataset.rp!=null){raG.rows[+t.dataset.rp].pct=Math.min(100,Math.max(0,+t.value||0));raG.rows[+t.dataset.rp].man=true;raProt()}
  else if(t.dataset.rq!=null){raG.rows[+t.dataset.rq].prem=Math.max(0,+t.value||0);raProt()}
+ else if(t.dataset.mp!=null){
+  const idx=+t.dataset.mp,pct=Math.min(100,Math.max(0,+t.value||0)),base=(raG.basis=="PML"?+raG.pml:+raG.si)||0,np=+raG.np||0;
+  const row=raG.rows[idx];row.pct=pct;row.siVal=+(base*pct/100).toFixed(2);row.premVal=+(np*pct/100).toFixed(2);
+  if(row.commPct!=null)row.commVal=+(row.premVal*(+row.commPct||0)/100).toFixed(2);
+  raProt();
+ }
+ else if(t.dataset.ms!=null){
+  const idx=+t.dataset.ms,base=(raG.basis=="PML"?+raG.pml:+raG.si)||0,np=+raG.np||0,siVal=Math.min(base,Math.max(0,+t.value||0));
+  const row=raG.rows[idx],pct=base>0?(siVal/base*100):0;row.siVal=siVal;row.pct=+pct.toFixed(4);row.premVal=+(np*pct/100).toFixed(2);
+  if(row.commPct!=null)row.commVal=+(row.premVal*(+row.commPct||0)/100).toFixed(2);
+  raProt();
+ }
+ else if(t.dataset.mq!=null){
+  const idx=+t.dataset.mq,row=raG.rows[idx];row.premVal=Math.max(0,+t.value||0);
+  if(row.commPct!=null)row.commVal=+(row.premVal*(+row.commPct||0)/100).toFixed(2);
+  raProt();
+ }
+ else if(t.dataset.mc!=null){
+  const idx=+t.dataset.mc,row=raG.rows[idx];row.commVal=Math.max(0,+t.value||0);row.commPct=null;
+  raProt();
+ }
 });
 const raAgList=()=>{const t=RAT[raG.type]||["QS","SP","XL","FA"];return ris.filter(a=>raOk(a,raDoc)&&t.includes(RAK(a.t))).sort((a,b)=>RAO[RAK(a.t)]-RAO[RAK(b.t)])};
 $("ra_add").onclick=()=>{
  raRead();const l=raAgList();
- $("ra_ag").innerHTML=l.length?l.map(a=>`<option value="${esc(a.no)}">${esc(a.no)} — ${esc(a.n)} — ${esc(RAN[RAK(a.t)])}</option>`).join(""):'<option value="">لا توجد اتفاقيات سارية مناسبة (أضفها من إعادة التأمين)</option>';
+ $("ra_ag").innerHTML=l.length?l.map(a=>`<option value="${esc(a.no)}">${esc(a.no)} — ${esc(a.n)} — ${esc(RAN[RAK(a.t)])}</option>`).join(""):'<option value="">لا توجد اتفاقيات سارية مناسبة (أضفها من إعادة التأمين أو استخدم التوزيع المانيوال)</option>';
  $("ra_addw").hidden=!$("ra_addw").hidden;
+ if($("ra_manw"))$("ra_manw").hidden=true;
+};
+if($("ra_add_man"))$("ra_add_man").onclick=()=>{
+ raRead();
+ const w=$("ra_manw");if(!w)return;
+ w.hidden=!w.hidden;
+ $("ra_addw").hidden=true;
+ if(!w.hidden){
+  $("ra_m_reins").value="";$("ra_m_pct").value="";$("ra_m_si").value="";$("ra_m_prem").value="";$("ra_m_cpct").value="";$("ra_m_comm").value="";$("ra_m_note").value="";
+  $("ra_m_reins").focus();
+ }
+};
+if($("ra_manc"))$("ra_manc").onclick=()=>{$("ra_manw").hidden=true};
+if($("ra_m_pct"))$("ra_m_pct").oninput=()=>{
+ const base=(raG.basis=="PML"?+raG.pml:+raG.si)||0,np=+raG.np||0,pct=Math.min(100,Math.max(0,+$("ra_m_pct").value||0));
+ $("ra_m_si").value=base>0?+(base*pct/100).toFixed(2):"";
+ $("ra_m_prem").value=np>0?+(np*pct/100).toFixed(2):"";
+ const cpct=+$("ra_m_cpct").value||0;
+ if(cpct>0&&$("ra_m_prem").value!=="")$("ra_m_comm").value=+(+$("ra_m_prem").value*cpct/100).toFixed(2);
+};
+if($("ra_m_si"))$("ra_m_si").oninput=()=>{
+ const base=(raG.basis=="PML"?+raG.pml:+raG.si)||0,np=+raG.np||0,si=Math.max(0,+$("ra_m_si").value||0);
+ const pct=base>0?(si/base*100):0;
+ $("ra_m_pct").value=pct>0?+pct.toFixed(4):"";
+ $("ra_m_prem").value=np>0?+(np*pct/100).toFixed(2):"";
+ const cpct=+$("ra_m_cpct").value||0;
+ if(cpct>0&&$("ra_m_prem").value!=="")$("ra_m_comm").value=+(+$("ra_m_prem").value*cpct/100).toFixed(2);
+};
+if($("ra_m_cpct"))$("ra_m_cpct").oninput=()=>{
+ const pr=+$("ra_m_prem").value||0,cpct=Math.max(0,+$("ra_m_cpct").value||0);
+ $("ra_m_comm").value=pr>0?+(pr*cpct/100).toFixed(2):"";
+};
+if($("ra_m_prem"))$("ra_m_prem").oninput=()=>{
+ const pr=+$("ra_m_prem").value||0,cpct=+$("ra_m_cpct").value||0;
+ if(cpct>0)$("ra_m_comm").value=+(pr*cpct/100).toFixed(2);
+};
+if($("ra_manok"))$("ra_manok").onclick=()=>{
+ raRead();
+ const e=$("ra_ferr"),base=(raG.basis=="PML"?+raG.pml:+raG.si)||0,np=+raG.np||0;
+ if(!raG.basis){$("ra_bs").value="SI";raG.basis="SI"}
+ if(!raG.type){$("ra_ty").value="F";raG.type="F"}
+ const effectiveBase=(raG.basis=="PML"?+raG.pml:+raG.si)||0;
+ if(!(effectiveBase>0)){e.textContent="أدخل مبلغ التأمين أو PML بقيمة أكبر من صفر أولًا";return}
+ const reinsName=$("ra_m_reins").value.trim();
+ const note=$("ra_m_note").value.trim();
+ let pct=+$("ra_m_pct").value||0;
+ let siVal=+$("ra_m_si").value||0;
+ if(siVal>0&&pct===0)pct=+(siVal/effectiveBase*100).toFixed(4);
+ else if(pct>0&&siVal===0)siVal=+(effectiveBase*pct/100).toFixed(2);
+ if(!(siVal>0)&&!(pct>0)){e.textContent="أدخل نسبة الإسناد % أو مبلغ تأمين الإعادة المسند";return}
+ const premVal=$("ra_m_prem").value!==""?Math.max(0,+$("ra_m_prem").value||0):+(np*pct/100).toFixed(2);
+ const cpct=$("ra_m_cpct").value!==""?Math.max(0,+$("ra_m_cpct").value||0):null;
+ const commVal=$("ra_m_comm").value!==""?Math.max(0,+$("ra_m_comm").value||0):(cpct!=null?+(premVal*cpct/100).toFixed(2):0);
+ raG.rows.push({ag:null,k:"MN",isManual:true,reinsName,note,pct,siVal,premVal,commPct:cpct,commVal,man:true});
+ $("ra_manw").hidden=true;e.textContent="";raProt();
 };
 $("ra_addok").onclick=()=>{
  const no=$("ra_ag").value,e=$("ra_ferr");if(!no)return;raRead();
@@ -2169,7 +2585,14 @@ $("ra_addok").onclick=()=>{
 };
 $("ra_del").onclick=()=>{if(raSel<0||!raG.rows[raSel]){$("ra_ferr").textContent="اختر صفًا من جدول الحماية أولًا";return}raG.rows.splice(raSel,1);raSel=-1;$("ra_ferr").textContent="";raProt()};
 $("ra_prop").onclick=()=>{
- const r=raG.rows[raSel],a=r&&ris.find(x=>x.no==r.ag);
+ const r=raG.rows[raSel];
+ if(!r){$("ra_ferr").textContent="اختر صفًا من جدول الحماية أولًا";return}
+ if(r.isManualRow){
+  $("ra_ferr").textContent="";
+  $("ra_pp").innerHTML=`<b>خصائص التوزيع المانيوال:</b> معيد التأمين: ${esc(r.reinsName||"غير محدد")} — البيان: ${esc(r.note||"توزيع مانيوال مباشر بدون اتفاقية")} — النسبة: ${n2(r.pct)}%`;
+  return;
+ }
+ const a=ris.find(x=>x.no==r.ag);
  if(!a){$("ra_ferr").textContent="اختر صفًا من جدول الحماية أولًا";return}
  $("ra_ferr").textContent="";
  $("ra_pp").innerHTML=`<b>خصائص الاتفاقية ${esc(a.no)}:</b> ${esc(a.n)} — ${esc(a.t)} — معيد التأمين: ${esc(a.r)} — القسم: ${esc(a.d)} — الفترة: ${esc(a.s)} → ${esc(a.e)} — الإسناد ${esc(a.c)}% — الاحتفاظ ${fmt(a.k)} — الحد الأقصى ${fmt(a.l)} — العمولة ${esc(a.m)}%`;
@@ -2202,11 +2625,33 @@ $("pp_calc").onclick=()=>{
 const ppClose=()=>{$("raPP").hidden=true;ppI=-1};
 $("pp_x").onclick=$("pp_close").onclick=ppClose;
 $("raPP").onclick=e=>{if(e.target===$("raPP"))ppClose()};
-$("ra_rev").onclick=()=>raOpen(raIdx);
+$("ra_rev").onclick=()=>{raEditMode=false;raOpen(raIdx)};
 $("ra_chg").onclick=()=>{
- const r=raG.rows[raSel];if(!r){$("ra_ferr").textContent="اختر صفًا من جدول الحماية أولًا";return}
- if(r.k=="XL"){$("ra_ferr").textContent="قسط XOL يُدخَل يدويًا في الجدول مباشرة";return}
- raRead();const c=raCalc(raG,raDoc);r.pct=+c.rows[raSel].pct.toFixed(4);r.man=true;$("ra_ferr").textContent="";raProt();
+ if(!raDoc||!raG){$("ra_ferr").textContent="اختر وثيقة أولًا";return}
+ raEditMode=true;
+ raG.cdMan=true;
+ raG.retMan=true;
+ const c=raCalc(raG,raDoc);
+ if(raG.cdVal==null)raG.cdVal=+c.cPr.toFixed(2);
+ if(raG.retPct==null)raG.retPct=+c.retPct.toFixed(4);
+ if(raG.retSI==null)raG.retSI=+c.retSI.toFixed(2);
+ if(raSel>=0&&raG.rows[raSel]&&raG.rows[raSel].k!=="XL"){
+  raG.rows[raSel].pct=+c.rows[raSel].pct.toFixed(4);
+  raG.rows[raSel].man=true;
+ }
+ raSyncCdLock();
+ raProt();
+ if(raDoc){
+  const gs=raGroups().slice();
+  if(raIdx>=0)gs[raIdx]=JSON.parse(JSON.stringify(raG));
+  raDoc.ra={groups:gs,upd:today(),by:me.n};
+  raDoc.edited=today();raDoc.editedBy=me.n;
+  sv("ins_docs",docs);
+  if(curDoc&&curDoc.no===raDoc.no)renderDoc(raDoc);
+ }
+ $("ra_ferr").innerHTML='<span class="ok">✔ تم التعديل بنجاح! تم تفعيل Ceded Net Premium و &lt;RI Retention&gt; وتحديث الوثيقة بنجاح.</span>';
+ showRaToast("تم التعديل بنجاح!","تم تفعيل Ceded Net Premium و <RI Retention> وتحديث الوثيقة بنجاح.");
+ $("ra_cd").focus();
 };
 $("ra_yes").onclick=()=>{
  const e=$("ra_ferr");raRead();const g=raG;
@@ -2218,20 +2663,25 @@ $("ra_yes").onclick=()=>{
 };
 $("ra_fix").onclick=()=>{
  const e=$("ra_ferr"),d=raDoc;raRead();const g=raG;
- if(!g.basis||!g.type){e.textContent="اختر الأساس ونوع الإعادة";return}
+ if(!g.basis)g.basis="SI";
+ if(!g.type)g.type=g.rows.some(r=>r.isManualRow||r.k==="MN"||!r.ag)?"F":"P";
  if(Array.isArray(g.items)&&!g.items.length){e.textContent="اختر بندًا واحدًا على الأقل من قائمة البنود (رقم الشاسيه)";return}
  if(!((g.basis=="PML"?g.pml:g.si)>0)){e.textContent="أدخل "+(g.basis=="PML"?"PML":"مبلغ التأمين")+" بقيمة أكبر من صفر";return}
  if(g.pml>g.si){e.textContent="PML لا يمكن أن يتجاوز مبلغ التأمين";return}
  if(g.np<0){e.textContent="صافي القسط لا يمكن أن يكون سالبًا";return}
- if(!g.rows.length){e.textContent="أضف اتفاقية واحدة على الأقل (زر نعم للتوزيع التلقائي أو إضافة)";return}
+ if(!g.rows.length&&!g.retMan&&!g.cdMan){e.textContent="أضف توزيعًا واحدًا على الأقل (توزيع مانيوال بدون اتفاقية أو إضافة اتفاقية)";return}
  const c=raCalc(g,d);
- if(c.rows.some(r=>!r.ag)){e.textContent="توجد اتفاقية محذوفة من النظام — احذف الصف أو استبدله";return}
+ if(c.rows.some(r=>!r.isManualRow&&!r.ag)){e.textContent="توجد اتفاقية محذوفة من النظام — احذف الصف أو استبدله";return}
  g.fixed=true;g.posted=null;
  const gs=raGroups().slice();if(raIdx>=0)gs[raIdx]=g;else{gs.push(g);raIdx=gs.length-1}
  d.ra={groups:gs,upd:today(),by:me.n};
+ d.edited=today();d.editedBy=me.n;
  if(!sv("ins_docs",docs))sv("ins_docs",docs.map(x=>({...x,imgs:[]})));
  audit("doc-ra",d.no+" "+g.id);
- raOpen(raIdx);raSum();$("ra_ferr").innerHTML='<span class="ok">تم تثبيت حساب إعادة التأمين للمجموعة '+esc(g.id)+'</span>';
+ raOpen(raIdx);raSum();
+ if(curDoc&&curDoc.no===d.no)renderDoc(d);
+ $("ra_ferr").innerHTML='<span class="ok">تم تثبيت حساب إعادة التأمين وتحديث الوثيقة للمجموعة '+esc(g.id)+'</span>';
+ showRaToast("تم التثبيت والتحديث بنجاح!","تم حفظ قيم Ceded Net Premium و <RI Retention> وتحديث شكل الوثيقة.");
 };
 $("ra_post").onclick=()=>{
  const g=raGroups()[raIdx];if(!g||g.posted)return;
@@ -2240,6 +2690,7 @@ $("ra_post").onclick=()=>{
  audit("doc-ra-post",raDoc.no+" "+g.id);raOpen(raIdx);raSum();$("ra_ferr").innerHTML='<span class="ok">تم رفع قسط الإعادة</span>';
 };
 $("ra_no").onclick=()=>{
+ raEditMode=false;
  if(raIdx>=0)raOpen(raIdx);
  else if(raGroups().length)raOpen(0);
  else{raG=null;$("ra_fm").hidden=true;$("ra_pcard").hidden=true;raTree()}
@@ -2248,7 +2699,7 @@ function raSum(){
  const d=raDoc,gs=raGroups();
  if(!gs.length){$("ra_doc").innerHTML="";return}
  const cs=gs.map(g=>raCalc(g,d)),T=cs.reduce((a,c)=>({b:a.b+c.base,r:a.r+c.retSI,s:a.s+c.cSI,p:a.p+c.cPr,m:a.m+c.cm,n:a.n+c.net}),{b:0,r:0,s:0,p:0,m:0,n:0});
- const det=gs.map((g,i)=>{const c=cs[i];return`<h4>${esc(g.id)}${g.desc?" — "+esc(g.desc):""}</h4><div style="font-size:.85rem;margin-bottom:4px">البنود: ${esc(raItemsTxt(g,d))}</div><table><tr><th style="width:auto">الاتفاقية</th><th style="width:auto">معيد التأمين</th><th style="width:auto">النوع</th><th style="width:auto">النسبة %</th><th style="width:auto">مبلغ التأمين المسند</th><th style="width:auto">قسط الإعادة</th><th style="width:auto">العمولة</th><th style="width:auto">الصافي</th></tr>${c.rows.map(r=>`<tr><td>${esc(r.ag?r.ag.no+" — "+r.ag.n:"—")}</td><td>${esc(r.ag?r.ag.r:"—")}</td><td>${esc(RAN[r.k])}</td><td>${r.k=="XL"?"—":n2(r.pct)}</td><td>${fmt(r.ced)}</td><td>${fmt(r.prem)}</td><td>${fmt(r.comm)}</td><td>${fmt(r.prem-r.comm)}</td></tr>`).join("")}</table>`}).join("");
+ const det=gs.map((g,i)=>{const c=cs[i];return`<h4>${esc(g.id)}${g.desc?" — "+esc(g.desc):""}</h4><div style="font-size:.85rem;margin-bottom:4px">البنود: ${esc(raItemsTxt(g,d))}</div><table><tr><th style="width:auto">الاتفاقية</th><th style="width:auto">معيد التأمين</th><th style="width:auto">النوع</th><th style="width:auto">النسبة %</th><th style="width:auto">مبلغ التأمين المسند</th><th style="width:auto">قسط الإعادة</th><th style="width:auto">العمولة</th><th style="width:auto">الصافي</th></tr><tr><td>—</td><td>الاحتفاظ (Retention)</td><td>&lt;RI Retention&gt;</td><td>${n2(c.retPct)}</td><td>${fmt(c.retSI)}</td><td>${fmt(Math.max(0,c.np-c.cPr))}</td><td>${fmt(0)}</td><td>${fmt(Math.max(0,c.np-c.cPr))}</td></tr>${c.rows.map(r=>`<tr><td>${esc(r.isManualRow?(r.note||"توزيع مانيوال"):(r.ag?r.ag.no+" — "+r.ag.n:"—"))}</td><td>${esc(r.isManualRow?(r.reinsName||"مانيوال بدون اتفاقية"):(r.ag?r.ag.r:"—"))}</td><td>${esc(RAN[r.k]||RAN.MN)}</td><td>${r.k=="XL"?"—":n2(r.pct)}</td><td>${fmt(r.ced)}</td><td>${fmt(r.prem)}</td><td>${fmt(r.comm)}</td><td>${fmt(r.prem-r.comm)}</td></tr>`).join("")}</table>`}).join("");
  $("ra_doc").innerHTML=`<div class="card" style="margin-top:12px">${rtHead("كشف حساب إعادة التأمين",d.no)}
  <table><tr><th>رقم الوثيقة</th><td>${esc(d.no)}</td><th>المؤمَّن له</th><td>${esc(d.f.name)}</td></tr><tr><th>نوع التأمين</th><td>${d.cur=="car"?"سيارات — "+esc(d.f.use):"عام — "+esc(d.f.kind)}</td><th>مدة الوثيقة</th><td>${esc(d.f.start)} ← ${esc(d.end)}</td></tr><tr><th>مبلغ التأمين</th><td>${fmt(d.f.sum)}</td><th>صافي القسط</th><td>${fmt(raPrem(d))}</td></tr></table>
  <h4>ملخص مجموعات الخطر</h4><table><tr><th style="width:auto">المجموعة</th><th style="width:auto">الأساس</th><th style="width:auto">مبلغ التأمين</th><th style="width:auto">المحتفظ به</th><th style="width:auto">المسند</th><th style="width:auto">قسط الإعادة</th><th style="width:auto">العمولة</th><th style="width:auto">صافي المستحق</th><th style="width:auto">الحالة</th></tr>
@@ -2386,5 +2837,6 @@ $("cd_save").onclick=()=>{
  e.innerHTML='<span class="ok">'+(type==="special"?"تمت إضافة الشرط الخاص — يظهر غير محدد في شروط الوثيقة ويختاره المستخدم عند الحاجة":"تمت إضافة الشرط وحفظه في قائمة الشروط وسيُدرج تلقائياً في الوثائق")+'</span>';
 };
 </script>
+<div id="ra_toast" hidden><div class="rt-ic">✓</div><div class="rt-bd"><div class="rt-tt" id="ra_toast_t">تم التعديل بنجاح!</div><div id="ra_toast_m"></div></div><button class="rt-cl" id="ra_toast_x" title="إغلاق">✕</button></div>
 </body>
 </html>
